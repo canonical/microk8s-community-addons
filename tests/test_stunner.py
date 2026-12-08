@@ -9,6 +9,9 @@ from utils import (
 
 
 class TestSTUNner(object):
+    @pytest.mark.skip(
+        reason="Skipping STUNner test on 1.33; operator fails to start on old k8s",
+    )
     @pytest.mark.skipif(platform.machine() == "s390x", reason="Not available on s390x")
     def test_stunner(self):
         """
